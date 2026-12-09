@@ -43,6 +43,12 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.1099/mgen.0.001926">
+    <img src="https://img.shields.io/badge/Microbial%20Genomics-10.1099%2Fmgen.0.001926-008b80" alt="Published in Microbial Genomics: DOI 10.1099/mgen.0.001926">
+  </a>
+</p>
+
+<p align="center">
   <strong>Precise removal of coordinate-labelled sites from NEXUS matrices.</strong>
 </p>
 
@@ -55,6 +61,16 @@ CP013831_180    01001101
 ```
 
 In this example, `180` is the genomic coordinate used to determine whether the row should be retained or removed.
+
+**Published in *Microbial Genomics* on 9 December 2026:** [Read the open-access article](https://doi.org/10.1099/mgen.0.001926) · [Validation and benchmarking](https://github.com/RhysWhite/nexcision-benchmarking).
+
+<p align="center">
+  <a href="https://doi.org/10.1099/mgen.0.001926">
+    <img src="https://raw.githubusercontent.com/RhysWhite/nexcision/main/assets/published_graphical_abstract.png" alt="Published NEXCISION graphical abstract: coordinate-based exclusion, exact site excision, validation and provenance" width="1000">
+  </a>
+</p>
+
+Graphical abstract reproduced from [White (2026)](https://doi.org/10.1099/mgen.0.001926), © 2026 the author, under the [CC BY-NC 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/). This image is not covered by the repository MIT licence.
 
 ## Key features
 
@@ -227,6 +243,18 @@ diff -u examples/expected_removed_counts_per_region.tsv \
 
 On Windows, the generated files can be compared with the expected outputs using Git, PowerShell, or another text-comparison tool.
 
+## Published validation and benchmarking
+
+The peer-reviewed study evaluated the frozen **NEXCISION v0.1.0** release. All predefined validation checks passed, including:
+
+- 1,000 deterministic synthetic matrices (304,000 site rows), with exact agreement against an independent oracle;
+- three genuine SPANDx matrices (six compatibility checks), 17 fixed correctness and preservation cases, one all-sites safety case and 26 malformed-input/output-safety cases;
+- nine property-based invariants across 1,800 generated examples and detection of all 12 deliberately introduced implementation faults.
+
+In 105 measured runs across 21 configurations, a 4.83 GiB matrix was processed in a median of 24.24 s on one pinned logical CPU. Runtime scaled approximately linearly from ~100 MB to 5 GB; peak resident memory increased by approximately 4.85 GiB per GiB of input. These results apply to the reported benchmark conditions, not all systems or subsequent releases.
+
+The current v0.2.0 release adds input-validation and auxiliary NEXUS block-handling safeguards, evaluated separately through regression testing. See [Validation and benchmarking](docs/validation.md) and the [companion reproducibility repository](https://github.com/RhysWhite/nexcision-benchmarking).
+
 ## Testing
 
 Run the full test suite with:
@@ -239,7 +267,7 @@ GitHub Actions runs the full test suite on Python 3.10–3.14 across Ubuntu, mac
 
 ## Scope and limitations
 
-NEXCISION filters **matrix rows**, not alignment columns. It deliberately supports one standalone `MATRIX` block per file and is not intended to be a general-purpose NEXUS parser.
+NEXCISION filters **matrix rows**, not alignment columns. It supports one target character `MATRIX` and preserves compatible independent blocks. It is not intended to be a general-purpose NEXUS parser. For coordinate-defined site excision, all sites must share a single reference-coordinate axis; region files do not identify individual contigs or replicons.
 
 Use NEXCISION when genomic sites are represented as coordinate-labelled rows. Confirm the orientation and structure of the input matrix before filtering.
 
@@ -247,9 +275,9 @@ Use NEXCISION when genomic sites are represented as coordinate-labelled rows. Co
 
 Please cite NEXCISION if it contributes to an analysis, publication, report, or reusable workflow.
 
-> White RT. **NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices.** *bioRxiv* [Preprint]. 2026. doi: [https://doi.org/10.64898/2026.07.26.740842](https://doi.org/10.64898/2026.07.26.740842)
+> White RT. **NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices.** *Microbial Genomics*. 2026;12:001926. doi: [10.1099/mgen.0.001926](https://doi.org/10.1099/mgen.0.001926)
 
-GitHub citation metadata are provided in [`CITATION.cff`](CITATION.cff).
+GitHub citation metadata are provided in [`CITATION.cff`](CITATION.cff). Please also report the software version used; cite its version-specific archive when appropriate.
 
 The current software release, **NEXCISION v0.2.0**, is archived at Zenodo with DOI [10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032). The concept DOI covering all releases is [10.5281/zenodo.21936048](https://doi.org/10.5281/zenodo.21936048).
 

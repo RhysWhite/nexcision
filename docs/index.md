@@ -4,6 +4,8 @@ NEXCISION is a dependency-free Python command-line tool for exact, reproducible 
 
 It is designed primarily for transposed NEXUS matrices in which each matrix row represents a genomic site. NEXCISION reads the genomic coordinate from each row identifier, compares it with user-defined genomic intervals, removes matching rows, and preserves the remaining matrix content and structure.
 
+**Published in *Microbial Genomics* on 9 December 2026.** [Read the open-access article](https://doi.org/10.1099/mgen.0.001926) or explore the [published validation and benchmarking](validation.md).
+
 ## Installation
 
 NEXCISION requires Python 3.10 or later.
@@ -56,4 +58,4 @@ The benchmarking and validation release is archived separately with DOI **10.528
 
 The methods and validation are described in:
 
-> White RT. **NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices.** *bioRxiv* [Preprint]. 2026. doi: 10.64898/2026.07.26.740842
+> White RT. **NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices.** *Microbial Genomics*. 2026;12:001926. doi: [10.1099/mgen.0.001926](https://doi.org/10.1099/mgen.0.001926)

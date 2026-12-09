@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite NEXCISION if it contributes to your analysis."
+message: "Please cite the NEXCISION publication and report the software version used."
 title: "NEXCISION"
 type: software
 authors:
   - family-names: "White"
-    given-names: "Rhys"
+    given-names: "Rhys T."
 version: 0.2.0
 date-released: 2026-10-14
 repository-code: "https://github.com/RhysWhite/nexcision"
@@ -23,3 +23,17 @@ keywords:
   - NEXUS
   - phylogenetics
   - recombination
+
+preferred-citation:
+  type: article
+  authors:
+    - family-names: White
+      given-names: Rhys T.
+  title: "NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices"
+  journal: "Microbial Genomics"
+  year: 2026
+  month: 12
+  volume: 12
+  number: "001926"
+  doi: "10.1099/mgen.0.001926"
+  url: "https://doi.org/10.1099/mgen.0.001926"

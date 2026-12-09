@@ -34,6 +34,8 @@ dependencies = []
 [project.urls]
 Homepage = "https://github.com/RhysWhite/nexcision"
 Documentation = "https://nexcision.readthedocs.io/"
+Publication = "https://doi.org/10.1099/mgen.0.001926"
+Benchmarks = "https://github.com/RhysWhite/nexcision-benchmarking"
 Repository = "https://github.com/RhysWhite/nexcision"
 Issues = "https://github.com/RhysWhite/nexcision/issues"
 

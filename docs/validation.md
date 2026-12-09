@@ -1,12 +1,14 @@
 # Validation and benchmarking
 
+The formal validation and scalability results are published in [White (2026), *Microbial Genomics*](https://doi.org/10.1099/mgen.0.001926).
+
 NEXCISION was evaluated using a layered validation strategy designed to test correctness, failure behaviour, sensitivity to deliberately introduced faults, and computational scalability.
 
 The complete validation materials are maintained separately in the [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking) and archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
 
 ## Validation scope
 
-The formal correctness and scalability experiments evaluated NEXCISION v0.1.0.
+The formal correctness and scalability experiments evaluated the frozen NEXCISION v0.1.0 release. Additional input-validation and auxiliary NEXUS block-handling safeguards introduced during manuscript revision were evaluated separately through regression testing.
 
 Validation was not based on successful execution of a small number of example files. It combined:
 
