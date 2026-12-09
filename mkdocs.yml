@@ -16,6 +16,7 @@ nav:
   - Outputs and provenance: outputs-and-provenance.md
   - Validation and benchmarking: validation.md
   - Workflow integration: workflow-integration.md
+  - Snippy integration (preview): snippy-integration.md
   - Code walkthrough: code-walkthrough.md
 
 markdown_extensions:

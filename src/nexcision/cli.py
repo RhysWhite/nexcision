@@ -13,6 +13,7 @@ from .core import DEFAULT_POSITION_PATTERN, NexusFilterError, filter_nexus_file
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="nexcise",
+        epilog="Snippy mode: nexcise --input-format snippy-tab --help",
         description=(
             "Excise coordinate-labelled NEXUS matrix rows that overlap "
             "1-based inclusive genomic regions."
@@ -91,6 +92,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    actual_argv = list(sys.argv[1:] if argv is None else argv)
+    options = actual_argv[:actual_argv.index("--")] if "--" in actual_argv else actual_argv
+    if any(arg == "--input-format" or arg.startswith("--input-format=") for arg in options):
+        from .snippy_cli import main as snippy_main
+
+        return snippy_main(actual_argv)
     args = build_parser().parse_args(argv)
 
     try:
