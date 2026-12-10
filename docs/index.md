@@ -1,8 +1,8 @@
 # NEXCISION
 
-NEXCISION is a dependency-free Python command-line tool for exact, reproducible removal of coordinate-labelled genomic sites from NEXUS matrices.
+NEXCISION is a dependency-free Python command-line tool for exact, reproducible removal of coordinate-labelled genomic sites from NEXUS matrices and Snippy core SNP tables.
 
-It is designed primarily for transposed NEXUS matrices in which each matrix row represents a genomic site. NEXCISION reads the genomic coordinate from each row identifier, compares it with user-defined genomic intervals, removes matching rows, and preserves the remaining matrix content and structure.
+The original NEXUS mode is designed primarily for transposed NEXUS matrices in which each matrix row represents a genomic site. NEXCISION reads the genomic coordinate from each row identifier, compares it with user-defined genomic intervals, removes matching rows, and preserves the remaining matrix content and structure.
 
 **Published in *Microbial Genomics* on 9 December 2026.** [Read the open-access article](https://doi.org/10.1099/mgen.0.001926) or explore the [published validation and benchmarking](validation.md).
 
@@ -25,7 +25,7 @@ conda install -c conda-forge -c bioconda nexcision
 ### Stable tagged release
 
 ```bash
-python -m pip install git+https://github.com/RhysWhite/nexcision.git@v0.2.0
+python -m pip install git+https://github.com/RhysWhite/nexcision.git@v0.3.0
 ```
 
 See [Installation](installation.md) for all installation options.
@@ -41,6 +41,10 @@ nexcise input.nex regions.tsv \
 
 Coordinates in the regions file are 1-based and inclusive. Existing outputs are not overwritten unless explicitly requested.
 
+## Snippy workflow
+
+Since v0.3.0, NEXCISION can also filter `core.tab` with its matching `core.ref.fa` and contig-aware BED or TSV intervals. See [Snippy integration](snippy-integration.md) for commands, alignment exports and the separate validation evidence.
+
 ## Start here
 
 - [Workflow integration](workflow-integration.md): provenance reports, checksums, validation policies, and a Snakemake example.
@@ -50,11 +54,11 @@ Coordinates in the regions file are 1-based and inclusive. Existing outputs are 
 
 ## Citation and archival records
 
-The current NEXCISION v0.2.0 release is archived in Zenodo with DOI **[10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032)**.
+The earlier NEXCISION v0.2.0 release is archived in Zenodo with DOI **[10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032)**.
 
 The earlier v0.1.1 release remains archived under **10.5281/zenodo.21936049**. The concept DOI for all NEXCISION releases is **10.5281/zenodo.21936048**.
 
-The benchmarking and validation release is archived separately with DOI **10.5281/zenodo.21935598**.
+The published benchmarking and validation release is archived separately with DOI **10.5281/zenodo.21935598**.
 
 The methods and validation are described in:
 

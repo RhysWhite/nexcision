@@ -5,22 +5,22 @@ type: software
 authors:
   - family-names: "White"
     given-names: "Rhys T."
-version: 0.2.0
-date-released: 2026-10-14
+version: 0.3.0
 repository-code: "https://github.com/RhysWhite/nexcision"
-doi: "10.5281/zenodo.23357032"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21936048"
     description: "Concept DOI covering all NEXCISION releases"
 license: MIT
 abstract: >-
-  Precise region-based excision of coordinate-labelled rows from NEXUS
-  matrices, with overlap-aware counts and reproducible run metadata.
+  Exact region-based site excision from coordinate-labelled NEXUS matrices
+  and Snippy core SNP tables, with overlap-aware counts and reproducible
+  run metadata.
 keywords:
   - bioinformatics
   - genomics
   - NEXUS
+  - Snippy
   - phylogenetics
   - recombination
 

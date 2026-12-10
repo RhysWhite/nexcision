@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexcision"
-version = "0.2.0"
-description = "Precise region-based excision of coordinate-labelled rows from NEXUS matrices."
+version = "0.3.0"
+description = "Exact region-based site excision from coordinate-labelled NEXUS matrices and Snippy core SNP tables."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -15,6 +15,9 @@ authors = [
 ]
 keywords = [
   "nexus",
+  "snippy",
+  "snp",
+  "bed",
   "genomics",
   "bioinformatics",
   "phylogenetics",

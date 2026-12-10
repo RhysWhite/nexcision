@@ -1,6 +1,8 @@
 # Outputs and provenance
 
-NEXCISION can produce a filtered NEXUS matrix, a per-region counts table, and an optional JSON provenance report.
+The original NEXUS mode can produce a filtered NEXUS matrix, a per-region counts table, and an optional JSON provenance report.
+
+Snippy mode has a separate contig-aware counts table, site map and provenance schema (`nexcision-snippy-v1`). See [Snippy integration](snippy-integration.md).
 
 ## Filtered NEXUS matrix
 

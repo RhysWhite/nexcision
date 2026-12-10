@@ -1,6 +1,6 @@
 # Workflow integration
 
-NEXCISION can write a deterministic JSON report alongside the filtered NEXUS
+In the original NEXUS mode, NEXCISION can write a deterministic JSON report alongside the filtered NEXUS
 matrix and per-region counts file. The report is intended to be inspected by
 people or software before downstream analysis proceeds.
 
@@ -9,6 +9,8 @@ determine whether the exclusion intervals are biologically appropriate. A
 workflow should therefore apply acceptance criteria that are justified for the
 specific analysis rather than treating the existence of an output file as
 sufficient evidence of success.
+
+For Snippy-specific commands, see [Snippy integration](snippy-integration.md).
 
 ## Generate a report
 

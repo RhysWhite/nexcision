@@ -20,6 +20,8 @@ Validation was not based on successful execution of a small number of example fi
 - deliberate implementation faults;
 - formal scalability benchmarking.
 
+The optional Snippy adapter added in v0.3.0 is covered by separate development interoperability and scale tests, not the published v0.1.0 results. See [Snippy integration](snippy-integration.md#validation-and-comparison-with-snippy-masking).
+
 ## Formal correctness validation
 
 Experiment 1 met all predefined acceptance criteria.
