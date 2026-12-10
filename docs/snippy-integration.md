@@ -1,10 +1,9 @@
-# Snippy integration (development preview)
+# Snippy integration
 
 The optional Snippy adapter filters an existing `snippy-core` SNP table using
 reference-coordinate intervals. The original NEXUS command, API, and published
-validation are unchanged. This adapter is under development; its tests use
-synthetic tables matching the upstream schema. It has not yet been validated
-against an executed Snippy workflow or benchmarked at production scale.
+validation are unchanged. Available from NEXCISION v0.3.0; see the separate
+interoperability evidence below.
 
 ## Inputs
 
@@ -81,7 +80,7 @@ Sites can be invariant among samples after excluding REF. This adapter does not
 recalculate the core, infer missing calls, add invariant genome positions, or
 apply ascertainment-bias corrections. Choose an appropriate downstream model
 for the actual alignment. Direct `core.full.aln`, `core.aln` and VCF input are
-not supported by this preview. The original reference-length alignment is not
+not supported. The original reference-length alignment is not
 modified. The adapter holds the table and outputs in memory; published NEXUS
 performance measurements do not apply to it.
 
@@ -91,6 +90,26 @@ contigs before use here. The adapter does not infer that mapping or distinguish
 branch-specific recombination; the supplied interval union is removed globally.
 
 ## Validation and comparison with Snippy masking
+
+The following development experiments used NEXCISION commit
+`afdaaabec50c85de8e02815a0e434b4a1d3f1194` and Snippy 4.6.0 where applicable.
+They are separate from the published v0.1.0 validation.
+
+| Experiment | Observed result |
+| --- | --- |
+| Controlled two-replicon assemblies (5A) | 10 input sites; 4 removed; 6 retained; exact native masked table and reference-inclusive FASTA bytes |
+| Generated matrices (5D) | 24/24 runs passed; independent oracle and identical output hashes within each configuration and format |
+
+The largest generated input comprised 100,000 sites across 500 samples
+(101,383,300 bytes). Median wall time was 23.58 s for table filtering and
+27.28 s for FASTA export (three repeats each); maximum observed process
+peak RSS was 384.51 MiB. Measured on Linux with Python 3.10.14 using
+`time.perf_counter()` and `os.wait4()`; these figures are not total benchmark
+runner memory or a speed comparison against Snippy. NEXUS export was not
+benchmarked at this scale. See the [companion repository](https://github.com/RhysWhite/nexcision-benchmarking)
+for separate interoperability evidence. No claim is made that all Snippy
+versions or all possible datasets have been validated.
+
 
 Snippy already supports `snippy-core --mask`. NEXCISION offers audited
 post-processing of a table already generated, rather than replacing that native
@@ -114,5 +133,5 @@ intervals, contig boundary positions and contigs without SNPs. Record commands,
 versions, input checksums, expected counts and outputs before claiming validated
 interoperability. See `examples/snippy/` for a synthetic smoke test.
 
-Upstream: [Snippy documentation](https://github.com/tseemann/snippy) and
-[`snippy-core` implementation](https://github.com/tseemann/snippy/blob/master/bin/snippy-core).
+Upstream: [Snippy 4.6.0 documentation](https://github.com/tseemann/snippy/tree/v4.6.0) and
+[`snippy-core` implementation](https://github.com/tseemann/snippy/blob/v4.6.0/bin/snippy-core).

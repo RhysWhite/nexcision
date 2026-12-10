@@ -1,0 +1,5 @@
+region_id	region_name	chromosome	start	end	removed_rows
+1	first	chr	4000	6000	2
+2	overlap	chr	6000	8000	2
+3	single_site	plasmid	4000	4000	1
+4	no_variants	plasmid	11001	11500	0

@@ -1,0 +1,1 @@
+Synthetic two-replicon assemblies processed through Snippy 4.6.0. Files copied from the independently audited Experiment 5A results at development commit afdaaabec50c85de8e02815a0e434b4a1d3f1194. No biological sequences. Native masked.tab and masked.aln are independent comparators.

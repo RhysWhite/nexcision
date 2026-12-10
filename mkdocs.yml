@@ -1,5 +1,5 @@
 site_name: NEXCISION
-site_description: Exact, validated excision of coordinate-defined genomic regions from transposed NEXUS matrices
+site_description: Exact, validated excision of coordinate-defined genomic regions from transposed NEXUS matrices and Snippy SNP tables
 site_url: https://nexcision.readthedocs.io/
 repo_url: https://github.com/RhysWhite/nexcision
 repo_name: RhysWhite/nexcision
@@ -16,7 +16,7 @@ nav:
   - Outputs and provenance: outputs-and-provenance.md
   - Validation and benchmarking: validation.md
   - Workflow integration: workflow-integration.md
-  - Snippy integration (preview): snippy-integration.md
+  - Snippy integration: snippy-integration.md
   - Code walkthrough: code-walkthrough.md
 
 markdown_extensions:

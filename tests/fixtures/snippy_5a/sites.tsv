@@ -1,0 +1,7 @@
+alignment_column	CHR	POS	REF
+1	chr	2000	C
+2	chr	10000	A
+3	plasmid	2000	T
+4	plasmid	6000	C
+5	plasmid	8000	G
+6	plasmid	10000	A

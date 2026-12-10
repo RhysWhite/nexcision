@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- Add opt-in filtering of Snippy `core.tab` with its matching `core.ref.fa`,
+  using contig-aware BED or 1-based inclusive TSV intervals.
+- Preserve retained SNP-table bytes and sample order; optionally export FASTA
+  or sequential DNA NEXUS with a mandatory reference-coordinate site map.
+- Report overlap-aware per-region counts and deterministic SHA-256 provenance.
+- Add regression tests for real Snippy-generated synthetic fixtures and
+  malformed input, reference identity checks and output safety.
+- Validate the adapter separately from the published v0.1.0 experiments.
+- Keep the original NEXUS engine, Python API and existing command unchanged;
+  no new runtime dependencies.
+
+Direct full-genome or SNP-only FASTA and VCF input are not supported.
+
 ## 0.2.0 — 2026-10-14
 
 - Reject MATRIX rows with conflicting reference-identifier components to avoid

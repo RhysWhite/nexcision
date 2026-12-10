@@ -1,8 +1,10 @@
 # Filtering and coordinates
 
-NEXCISION removes coordinate-labelled **matrix rows** whose parsed genomic positions overlap user-supplied intervals.
+In the original NEXUS mode, NEXCISION removes coordinate-labelled **matrix rows** whose parsed genomic positions overlap user-supplied intervals.
 
 It does not remove alignment columns and does not infer genomic coordinates from matrix content.
+
+For contig-aware BED/TSV coordinates and table-derived alignment exports, see [Snippy integration](snippy-integration.md).
 
 ## Filtering rule
 

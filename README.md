@@ -49,12 +49,12 @@
 </p>
 
 <p align="center">
-  <strong>Precise removal of coordinate-labelled sites from NEXUS matrices.</strong>
+  <strong>Exact genomic site excision from NEXUS matrices and Snippy core SNP tables.</strong>
 </p>
 
-NEXCISION is a dependency-free Python command-line tool for reproducibly removing matrix rows whose genomic coordinates fall within user-specified intervals, while preserving the remaining structure and content of the NEXUS file.
+NEXCISION is a dependency-free Python command-line tool for reproducibly removing coordinate-labelled genomic sites within user-specified intervals. It preserves retained NEXUS matrix content or Snippy SNP-table rows and provides overlap-aware counts and optional SHA-256 provenance.
 
-It is designed primarily for transposed NEXUS matrices in which each row represents a genomic site and the first token ends with its coordinate:
+The original NEXUS mode is designed for transposed NEXUS matrices in which each row represents a genomic site and the first token ends with its coordinate:
 
 ```text
 CP013831_180    01001101
@@ -74,6 +74,7 @@ Graphical abstract reproduced from [White (2026)](https://doi.org/10.1099/mgen.0
 
 ## Key features
 
+- **Snippy-compatible** — optionally filters `core.tab` using contig-aware BED or TSV intervals; exports SNP tables, FASTA or sequential DNA NEXUS.
 - **Precise** — removes only rows with coordinates inside defined genomic intervals.
 - **Reproducible** — optionally records parameters, results, and SHA-256 checksums in a deterministic JSON report.
 - **Safe** — validates input files and refuses to overwrite outputs unless explicitly instructed.
@@ -98,7 +99,7 @@ conda install -c conda-forge -c bioconda nexcision
 ### Install the stable tagged release from GitHub
 
 ```bash
-python -m pip install git+https://github.com/RhysWhite/nexcision.git@v0.2.0
+python -m pip install git+https://github.com/RhysWhite/nexcision.git@v0.3.0
 ```
 
 Alternatively, clone the tagged release and install it locally:
@@ -106,11 +107,40 @@ Alternatively, clone the tagged release and install it locally:
 ```bash
 git clone https://github.com/RhysWhite/nexcision.git
 cd nexcision
-git checkout v0.2.0
+git checkout v0.3.0
 python -m pip install .
 ```
 
-### Run NEXCISION
+### Snippy users (new in v0.3.0)
+
+Already run `snippy-core`? Filter its existing `core.tab` using the matching
+`core.ref.fa` and a BED file of reference-coordinate intervals:
+
+```bash
+nexcise core.tab exclusions.bed \
+  --input-format snippy-tab --reference core.ref.fa \
+  --regions-format bed --output filtered.tab \
+  --counts counts.tsv --report report.json
+```
+
+To obtain a reference-inclusive SNP alignment for downstream phylogenetics:
+
+```bash
+nexcise core.tab exclusions.bed \
+  --input-format snippy-tab --reference core.ref.fa \
+  --regions-format bed --output-format fasta --include-reference \
+  --output filtered.aln --site-map filtered.sites.tsv \
+  --counts fasta-counts.tsv --report fasta-report.json
+```
+
+Use the original table coordinates, not column indices from `core.aln`.
+Snippy already supports native masking; NEXCISION provides audited filtering
+of an existing table, including per-region counts and reproducible reports.
+The FASTA is derived from the retained table and need not equal Snippy's
+SNP-sites-derived alignment in every dataset. See the
+[Snippy integration guide](docs/snippy-integration.md) for details.
+
+### Run NEXCISION (original NEXUS mode)
 
 ```bash
 nexcise input.nex regions.tsv \
@@ -253,7 +283,17 @@ The peer-reviewed study evaluated the frozen **NEXCISION v0.1.0** release. All p
 
 In 105 measured runs across 21 configurations, a 4.83 GiB matrix was processed in a median of 24.24 s on one pinned logical CPU. Runtime scaled approximately linearly from ~100 MB to 5 GB; peak resident memory increased by approximately 4.85 GiB per GiB of input. These results apply to the reported benchmark conditions, not all systems or subsequent releases.
 
-The current v0.2.0 release adds input-validation and auxiliary NEXUS block-handling safeguards, evaluated separately through regression testing. See [Validation and benchmarking](docs/validation.md) and the [companion reproducibility repository](https://github.com/RhysWhite/nexcision-benchmarking).
+The v0.2.0 release added input-validation and auxiliary NEXUS block-handling safeguards, evaluated separately through regression testing. See [Validation and benchmarking](docs/validation.md) and the [companion reproducibility repository](https://github.com/RhysWhite/nexcision-benchmarking).
+
+The v0.3.0 Snippy adapter was evaluated separately at development commit
+`afdaaabec50c85de8e02815a0e434b4a1d3f1194`. A controlled two-replicon dataset
+processed with Snippy 4.6.0 yielded byte-identical masked SNP tables and
+reference-inclusive FASTA. All 24 generated-matrix benchmark runs passed
+independent checks and repeatability tests. At 100,000 sites × 500 samples
+(96.69 MiB input), median runtimes were 23.58 s (table) and 27.28 s (FASTA);
+maximum observed peak RSS was 384.51 MiB on the tested Linux system. These
+are development-adapter measurements, not results from the published paper.
+See [Snippy validation](docs/snippy-integration.md#validation-and-comparison-with-snippy-masking).
 
 ## Testing
 
@@ -267,9 +307,9 @@ GitHub Actions runs the full test suite on Python 3.10–3.14 across Ubuntu, mac
 
 ## Scope and limitations
 
-NEXCISION filters **matrix rows**, not alignment columns. It supports one target character `MATRIX` and preserves compatible independent blocks. It is not intended to be a general-purpose NEXUS parser. For coordinate-defined site excision, all sites must share a single reference-coordinate axis; region files do not identify individual contigs or replicons.
+In the original NEXUS mode, NEXCISION filters **matrix rows**, not alignment columns. It supports one target character `MATRIX` and preserves compatible independent blocks. It is not intended to be a general-purpose NEXUS parser. For coordinate-defined site excision, all sites must share a single reference-coordinate axis; region files do not identify individual contigs or replicons.
 
-Use NEXCISION when genomic sites are represented as coordinate-labelled rows. Confirm the orientation and structure of the input matrix before filtering.
+Use NEXCISION when genomic sites are represented as coordinate-labelled rows. Confirm the orientation and structure of the input matrix before filtering. Snippy mode requires `core.tab` and its matching reference, supports multiple contigs explicitly, and does not accept `core.aln`, `core.full.aln` or VCF input.
 
 ## Citation
 
@@ -279,9 +319,9 @@ Please cite NEXCISION if it contributes to an analysis, publication, report, or 
 
 GitHub citation metadata are provided in [`CITATION.cff`](CITATION.cff). Please also report the software version used; cite its version-specific archive when appropriate.
 
-The current software release, **NEXCISION v0.2.0**, is archived at Zenodo with DOI [10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032). The concept DOI covering all releases is [10.5281/zenodo.21936048](https://doi.org/10.5281/zenodo.21936048).
+The earlier software release, **NEXCISION v0.2.0**, is archived at Zenodo with DOI [10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032). The concept DOI covering all releases is [10.5281/zenodo.21936048](https://doi.org/10.5281/zenodo.21936048).
 
-The complete validation and benchmarking materials are available in the
+The published v0.1.0 validation and benchmarking materials are available in the
 [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking), archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
 
 ## Funding and affiliation

@@ -1,0 +1,4 @@
+chr	3999	6000	first
+chr	5999	8000	overlap
+plasmid	3999	4000	single_site
+plasmid	11000	11500	no_variants

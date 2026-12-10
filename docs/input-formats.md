@@ -1,9 +1,11 @@
 # Input formats
 
-NEXCISION requires two input files:
+The original NEXUS mode requires two input files:
 
 1. a NEXUS matrix containing coordinate-labelled matrix rows;
 2. a whitespace-delimited regions file defining genomic intervals to remove.
+
+For Snippy `core.tab`, matching reference FASTA and contig-aware intervals, see [Snippy integration](snippy-integration.md).
 
 ## NEXUS matrix
 

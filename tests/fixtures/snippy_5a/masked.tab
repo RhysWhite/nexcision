@@ -1,0 +1,7 @@
+CHR	POS	REF	sample1	sample2	sample3
+chr	2000	C	G	G	C
+chr	10000	A	A	C	C
+plasmid	2000	T	T	T	A
+plasmid	6000	C	C	G	C
+plasmid	8000	G	T	G	T
+plasmid	10000	A	C	A	A

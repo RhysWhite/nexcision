@@ -12,7 +12,7 @@ This document records the release procedure for NEXCISION.
    python -m unittest discover -s tests -v
    ```
 
-3. Reproduce the bundled example and compare both generated outputs with the expected files.
+3. Reproduce the original NEXUS example and the Snippy table and FASTA examples; compare outputs, counts and coordinate maps with expected files.
 
 4. Build an installable wheel, install it into a clean environment, confirm the reported version, and rerun the test suite against the installed wheel.
 
@@ -31,7 +31,9 @@ This document records the release procedure for NEXCISION.
 
 7. Push the release-preparation commit and confirm that GitHub Actions passes.
 
-8. If the release is to be archived automatically by Zenodo, confirm that the GitHub repository is enabled in the Zenodo GitHub integration before publishing the GitHub release.
+8. Do not reuse a previous version-specific Zenodo DOI in release metadata. Keep the concept DOI and preferred article citation; add the new version DOI after it exists.
+
+9. If the release is to be archived automatically by Zenodo, confirm that the GitHub repository is enabled in the Zenodo GitHub integration before publishing the GitHub release.
 
 ## Create the tag
 
@@ -55,4 +57,5 @@ The GitHub release must use the audited tag and must not move or recreate an ear
 1. Confirm that the GitHub release points to the expected tag and commit.
 2. Confirm that Zenodo has archived the release, when applicable.
 3. Record the Zenodo DOI in public documentation where appropriate.
-4. Confirm that downstream distribution metadata, including Bioconda, refers to the intended NEXCISION version.
+4. Run the **Publish to PyPI** workflow against the audited tag only after release-build validation passes.
+5. Confirm that downstream distribution metadata, including Bioconda, refers to the intended NEXCISION version.
