@@ -108,9 +108,13 @@ For Snippy mode, use `nexcise --input-format snippy-tab --help`. See [Snippy int
 
 The package metadata require Python 3.10 or later.
 
-The repository test workflow runs the test suite on Python 3.10–3.14 across Ubuntu, macOS, and Windows. A separate packaging job builds and installs a wheel, reruns the tests against that installed wheel, and reproduces the bundled example.
+The repository test workflow runs the test suite on Python 3.10–3.14 across Ubuntu, Intel macOS, and Windows. A separate packaging job builds and installs a wheel, reruns the tests against that installed wheel, and reproduces the bundled example.
+
+The Bioconda v0.3.0 installation also passed all 89 tests on Linux with Python 3.15.3 (13 December 2026); Python 3.15 is not yet part of the cross-platform CI matrix.
 
 ## Archival release
+
+The current NEXCISION v0.3.0 release is archived at Zenodo: [10.5281/zenodo.25028271](https://doi.org/10.5281/zenodo.25028271).
 
 The earlier NEXCISION v0.2.0 release is archived in Zenodo:
 

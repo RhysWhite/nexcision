@@ -54,6 +54,8 @@ Since v0.3.0, NEXCISION can also filter `core.tab` with its matching `core.ref.f
 
 ## Citation and archival records
 
+The current NEXCISION v0.3.0 release is archived at Zenodo: [10.5281/zenodo.25028271](https://doi.org/10.5281/zenodo.25028271).
+
 The earlier NEXCISION v0.2.0 release is archived in Zenodo with DOI **[10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032)**.
 
 The earlier v0.1.1 release remains archived under **10.5281/zenodo.21936049**. The concept DOI for all NEXCISION releases is **10.5281/zenodo.21936048**.

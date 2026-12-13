@@ -6,6 +6,7 @@ authors:
   - family-names: "White"
     given-names: "Rhys T."
 version: 0.3.0
+doi: "10.5281/zenodo.25028271"
 repository-code: "https://github.com/RhysWhite/nexcision"
 identifiers:
   - type: doi

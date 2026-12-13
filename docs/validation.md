@@ -4,7 +4,7 @@ The formal validation and scalability results are published in [White (2026), *M
 
 NEXCISION was evaluated using a layered validation strategy designed to test correctness, failure behaviour, sensitivity to deliberately introduced faults, and computational scalability.
 
-The complete validation materials are maintained separately in the [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking) and archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
+The published v0.1.0 validation materials are maintained separately in the [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking) and archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
 
 ## Validation scope
 
@@ -124,7 +124,9 @@ It does not prove that every possible defect has been excluded.
 
 The formal Experiment 1 record also reports **26/26** package unit tests passing.
 
-The public repository continues to run its test suite through GitHub Actions across Python 3.10–3.14 on Ubuntu, macOS, and Windows.
+The public repository continues to run its test suite through GitHub Actions across Python 3.10–3.14 on Ubuntu, Intel macOS, and Windows.
+
+The Bioconda v0.3.0 installation also passed all 89 tests on Linux with Python 3.15.3 (13 December 2026); Python 3.15 is not yet part of the cross-platform CI matrix.
 
 ## Archival revalidation
 

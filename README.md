@@ -1,10 +1,5 @@
-<p align="center">
-  <img
-    src="https://raw.githubusercontent.com/RhysWhite/nexcision/main/assets/nexcision_precise_genomic_site_removal.png"
-    alt="NEXCISION — precise removal of coordinate-labelled sites from NEXUS matrices"
-    width="1000"
-  >
-</p>
+# NEXCISION
+
 
 <p align="center">
   <a href="https://github.com/RhysWhite/nexcision/actions/workflows/tests.yml">
@@ -303,7 +298,9 @@ Run the full test suite with:
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions runs the full test suite on Python 3.10–3.14 across Ubuntu, macOS, and Windows. After the test matrix passes, a separate packaging job builds and installs a wheel, reruns the tests against the installed wheel, and reproduces the bundled example.
+GitHub Actions runs the full test suite on Python 3.10–3.14 across Ubuntu, Intel macOS, and Windows. After the test matrix passes, a separate packaging job builds and installs a wheel, reruns the tests against the installed wheel, and reproduces the bundled example.
+
+The Bioconda v0.3.0 installation also passed all 89 tests on Linux with Python 3.15.3 (13 December 2026); Python 3.15 is not yet part of the cross-platform CI matrix.
 
 ## Scope and limitations
 
@@ -318,6 +315,8 @@ Please cite NEXCISION if it contributes to an analysis, publication, report, or 
 > White RT. **NEXCISION: exact, validated, and scalable excision of genomic regions from phylogenomic NEXUS matrices.** *Microbial Genomics*. 2026;12:001926. doi: [10.1099/mgen.0.001926](https://doi.org/10.1099/mgen.0.001926)
 
 GitHub citation metadata are provided in [`CITATION.cff`](CITATION.cff). Please also report the software version used; cite its version-specific archive when appropriate.
+
+The current NEXCISION v0.3.0 release is archived at Zenodo: [10.5281/zenodo.25028271](https://doi.org/10.5281/zenodo.25028271).
 
 The earlier software release, **NEXCISION v0.2.0**, is archived at Zenodo with DOI [10.5281/zenodo.23357032](https://doi.org/10.5281/zenodo.23357032). The concept DOI covering all releases is [10.5281/zenodo.21936048](https://doi.org/10.5281/zenodo.21936048).
 
