@@ -107,7 +107,8 @@ peak RSS was 384.51 MiB. Measured on Linux with Python 3.10.14 using
 `time.perf_counter()` and `os.wait4()`; these figures are not total benchmark
 runner memory or a speed comparison against Snippy. NEXUS export was not
 benchmarked at this scale. See the [companion repository](https://github.com/RhysWhite/nexcision-benchmarking)
-for separate interoperability evidence. No claim is made that all Snippy
+for separate interoperability evidence, archived in benchmarking release v0.2.0
+([10.5281/zenodo.25151504](https://doi.org/10.5281/zenodo.25151504)). No claim is made that all Snippy
 versions or all possible datasets have been validated.
 
 

@@ -60,7 +60,7 @@ The earlier NEXCISION v0.2.0 release is archived in Zenodo with DOI **[10.5281/z
 
 The earlier v0.1.1 release remains archived under **10.5281/zenodo.21936049**. The concept DOI for all NEXCISION releases is **10.5281/zenodo.21936048**.
 
-The published benchmarking and validation release is archived separately with DOI **10.5281/zenodo.21935598**.
+The original published benchmarking and validation release (v0.1.0) is archived at [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598). The extended benchmarking release (v0.2.0), including Experiment 5 for Snippy, is archived at [10.5281/zenodo.25151504](https://doi.org/10.5281/zenodo.25151504).
 
 The methods and validation are described in:
 

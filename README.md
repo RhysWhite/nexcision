@@ -323,6 +323,8 @@ The earlier software release, **NEXCISION v0.2.0**, is archived at Zenodo with D
 The published v0.1.0 validation and benchmarking materials are available in the
 [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking), archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
 
+The extended benchmarking release (v0.2.0), including the separate Snippy interoperability and scalability evidence (Experiment 5), is archived at [10.5281/zenodo.25151504](https://doi.org/10.5281/zenodo.25151504).
+
 ## Funding and affiliation
 
 <p align="center">

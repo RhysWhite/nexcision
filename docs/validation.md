@@ -6,6 +6,8 @@ NEXCISION was evaluated using a layered validation strategy designed to test cor
 
 The published v0.1.0 validation materials are maintained separately in the [NEXCISION benchmarking repository](https://github.com/RhysWhite/nexcision-benchmarking) and archived at Zenodo with DOI [10.5281/zenodo.21935598](https://doi.org/10.5281/zenodo.21935598).
 
+The extended benchmarking release (v0.2.0) includes the separate Snippy interoperability and scalability evidence (Experiment 5), archived at [10.5281/zenodo.25151504](https://doi.org/10.5281/zenodo.25151504). These results are not part of the peer-reviewed v0.1.0 validation; see [Snippy integration](snippy-integration.md#validation-and-comparison-with-snippy-masking).
+
 ## Validation scope
 
 The formal correctness and scalability experiments evaluated the frozen NEXCISION v0.1.0 release. Additional input-validation and auxiliary NEXUS block-handling safeguards introduced during manuscript revision were evaluated separately through regression testing.
