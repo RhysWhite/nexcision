@@ -48,7 +48,7 @@ Since v0.3.0, NEXCISION can also filter `core.tab` with its matching `core.ref.f
 ## Start here
 
 - [Workflow integration](workflow-integration.md): provenance reports, checksums, validation policies, and a Snakemake example.
-- [Code walkthrough](code-walkthrough.md): archived explanation of the v0.1.1 implementation.
+- [Code walkthrough](code-walkthrough.md): source-linked explanation of the v0.3.0 NEXUS and Snippy implementations, including coordinate validation, filtering, provenance and file safety.
 - [GitHub repository](https://github.com/RhysWhite/nexcision): installation, examples, source code, issues, and release information.
 - [Benchmarking and validation repository](https://github.com/RhysWhite/nexcision-benchmarking): formal correctness testing, adversarial validation, and scalability benchmarking.
 
